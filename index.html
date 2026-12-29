@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>小学校「情報の領域」と各教科のつながりマップ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">CURRICULUM GUIDE</span>
+        <span class="dossier-meta">小学校教員向け カリキュラム連携ガイド / 次期学習指導要領 答申・第138回教育課程部会 参考資料3 をもとに作成</span>
+      </div>
+      <h1 class="title">小学校「情報の領域」と各教科のつながりマップ</h1>
+      <p class="standfirst">
+        総合的な探究の時間に新設される「情報の領域」を情報活用能力育成の要（かなめ）に配置し、小学校の全13教科等との「◆分担」「★移行」および双方向のつながりを、出典を区別して整理しました。
+      </p>
+    </header>
+
+    <!-- OPENING NOTICE & REQUIRED DISCLAIMER 1 -->
+    <section aria-label="資料の読み方と留意事項">
+      <div class="aside-box">
+        <h2 class="notice-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          資料の位置付けに関する注意書き
+        </h2>
+        <ul class="notice-list">
+          <li><strong>参考資料3（2026年12月11日 第138回教育課程部会）は、答申（案）をもとにした暫定的な整理であり、答申ではありません。</strong>本サイトでは、答申（2026年12月24日）の記述と分けて表示しています。</li>
+          <li><strong>参考資料3の対応表（P2〜5）の「★移行」「◆分担」は、各教科で減らせる内容を示すものではありません。</strong>「◆分担」も、それぞれの教科の特質を踏まえた視点を示すもので、学習内容を明確に区分するものではありません。</li>
+          <li><strong>内容の精選については、答申が別に具体例を示しています</strong>（第1・2部 P59〜60、P157など）。該当する記述には「精選の例」と付けています。</li>
+        </ul>
+      </div>
+      <div class="ai-disclaimer-band" role="note">
+        ここで示したものは、文部科学省の資料を参考に、生成AIを使って作成した例です。学校や児童の状況に即して、多様な関連をご検討ください。
+      </div>
+    </section>
+
+    <!-- KPI SUMMARY STRIP -->
+    <section class="kpi-grid" aria-label="整理の概要指標">
+      <div class="figure-card">
+        <span class="kpi-label">01 / 中央の要</span>
+        <div class="kpi-value">情報の領域</div>
+        <div class="kpi-sub">総合的な探究の時間に新設（小3〜6年）。活用・適切な取扱い・特性の理解を系統的に育成。</div>
+      </div>
+      <div class="figure-card">
+        <span class="kpi-label">02 / 対象範囲</span>
+        <div class="kpi-value">全13教科等</div>
+        <div class="kpi-sub">10教科・道徳・特別活動・総合的な探究の時間（探究の領域）との往還関係を整理。</div>
+      </div>
+      <div class="figure-card">
+        <span class="kpi-label">03 / 答申での関連記載</span>
+        <div class="kpi-value">6教科等</div>
+        <div class="kpi-sub">国語・社会・算数・理科・道徳・総合（他7教科等は直接の記述なし。自校で検討）。</div>
+      </div>
+      <div class="figure-card">
+        <span class="kpi-label">04 / 参考資料3の整理</span>
+        <div class="kpi-value">4教科</div>
+        <div class="kpi-sub">「★移行」「◆分担」の対応表があるのは国・算・理・社（P2〜5）。図画工作は操作の例のみ（P17）。</div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE FILTER & CONTROL BAR -->
+    <section class="control-panel" aria-label="絞り込みと操作パネル">
+      <div class="control-row">
+        <div class="control-group">
+          <span class="control-label" id="label-kubun">区分で絞り込む（参考資料3ベース）</span>
+          <div class="btn-group" role="group" aria-labelledby="label-kubun" id="kubun-filters">
+            <button type="button" class="filter-btn" data-kubun="all" aria-pressed="true" onclick="setKubunFilter('all')">すべて</button>
+            <button type="button" class="filter-btn" data-kubun="bundan" aria-pressed="false" onclick="setKubunFilter('bundan')">◆分担あり</button>
+            <button type="button" class="filter-btn" data-kubun="iko" aria-pressed="false" onclick="setKubunFilter('iko')">★移行あり</button>
+            <button type="button" class="filter-btn" data-kubun="none" aria-pressed="false" onclick="setKubunFilter('none')">対応表なし</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label" id="label-grade">学年で絞り込む</span>
+          <div class="btn-group" role="group" aria-labelledby="label-grade" id="grade-filters">
+            <button type="button" class="filter-btn" data-grade="all" aria-pressed="true" onclick="setGradeFilter('all')">すべて</button>
+            <button type="button" class="filter-btn" data-grade="g12" aria-pressed="false" onclick="setGradeFilter('g12')">小1・2</button>
+            <button type="button" class="filter-btn" data-grade="g3" aria-pressed="false" onclick="setGradeFilter('g3')">小3</button>
+            <button type="button" class="filter-btn" data-grade="g4" aria-pressed="false" onclick="setGradeFilter('g4')">小4</button>
+            <button type="button" class="filter-btn" data-grade="g5" aria-pressed="false" onclick="setGradeFilter('g5')">小5</button>
+            <button type="button" class="filter-btn" data-grade="g6" aria-pressed="false" onclick="setGradeFilter('g6')">小6</button>
+            <button type="button" class="filter-btn" data-grade="allgrades" aria-pressed="false" onclick="setGradeFilter('allgrades')">全学年</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="subject-jump-select">教科等を選択して詳細へ進む</label>
+          <div class="select-wrap">
+            <select id="subject-jump-select" class="subject-select" onchange="selectSubjectFromDropdown(this.value)">
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-footer">
+        <div class="filter-status" id="filter-status-text">表示中：13 / 13 教科等</div>
+        <button type="button" id="ai-toggle-btn" class="ai-toggle-btn" aria-pressed="true" onclick="toggleAiExamples()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span id="ai-toggle-label">AIによる例：表示中（クリックで非表示）</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 01: INTERACTIVE HUB-AND-SPOKE MAP + DETAIL INSPECTOR -->
+    <section aria-labelledby="sec1-heading">
+      <div class="dossier-bar">
+        <span class="index-num">01</span>
+        <h2 class="section-heading" id="sec1-heading">「情報の領域」中心マップ ＆ 教科別詳細ガイド</h2>
+      </div>
+      <p class="section-lead">
+        マップ上の教科ノードをクリック（または上のドロップダウンから選択）すると、右側の詳細パネルに答申・参考資料3（答申ではない）・両方向のつながり（AIによる例）が表示されます。
+      </p>
+
+      <div class="workspace-grid" style="margin-top: var(--space-md);">
+        <!-- Left: Hub-and-Spoke Map -->
+        <div class="map-card">
+          <div class="map-header">
+            <h3 class="map-title">関連構造マップ（全13教科等）</h3>
+            <span class="map-hint">実線：◆分担 ／ 破線：★移行 ／ 点線：対応表なし</span>
+          </div>
+          <div class="svg-container">
+            <svg id="curriculum-map-svg" class="curriculum-svg" viewBox="0 0 920 680" role="img" aria-label="小学校 情報の領域と全13教科等のつながりマップ">
+              <g id="svg-spokes"></g>
+              <g id="svg-hub">
+                <rect x="352" y="280" width="216" height="120" rx="8" class="hub-rect"></rect>
+                <rect x="380" y="292" width="160" height="22" rx="3" class="hub-pill"></rect>
+                <text x="460" y="307" text-anchor="middle" class="hub-pill-text">総合的な探究の時間（小3〜6）</text>
+                <text x="460" y="338" text-anchor="middle" class="hub-title">情報の領域</text>
+                <text x="460" y="362" text-anchor="middle" class="hub-sub">情報活用能力育成の「要」</text>
+                <text x="460" y="381" text-anchor="middle" class="hub-sub">①活用 ②適切な取扱い ③特性の理解</text>
+              </g>
+              <g id="svg-nodes"></g>
+            </svg>
+          </div>
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-line-bundan"></span> ◆分担（相互連携・充実）</span>
+            <span class="legend-item"><span class="legend-line-iko"></span> ★移行（情報の領域で体系的に扱う）</span>
+            <span class="legend-item"><span class="legend-line-none"></span> 参考資料3に対応表なし</span>
+            <span class="legend-item"><span class="legend-dot-toshin"></span> 答申あり（6教科等）</span>
+            <span class="legend-item"><span class="legend-dot-ref3"></span> 参考資料3（答申ではない）に記載</span>
+          </div>
+        </div>
+
+        <!-- Right: Subject Detail Inspector -->
+        <aside class="detail-card" id="detail-inspector" aria-live="polite" aria-label="選択した教科等の詳細">
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ALL 13 SUBJECTS COMPARISON MATRIX -->
+    <section aria-labelledby="sec2-heading">
+      <div class="dossier-bar">
+        <span class="index-num">02</span>
+        <h2 class="section-heading" id="sec2-heading">全13教科等 一覧比較マトリクス</h2>
+      </div>
+      <p class="section-lead">
+        「答申での関連」列には答申（第1・2部 本文／概要）の記述のみを記載し、参考資料3の内容は隣の「参考資料3（答申ではない）での整理」列に分けています。行をクリックすると上の詳細パネルが開きます。
+      </p>
+
+      <div class="table-card" style="margin-top: var(--space-md);">
+        <div id="matrix-empty" class="empty-state is-hidden">
+          <p>現在の絞り込み条件（区分・学年）に一致する教科等がありません。</p>
+          <button type="button" onclick="resetAllFilters()">絞り込みをリセットする</button>
+        </div>
+        <table class="matrix-table" id="matrix-table">
+          <thead>
+            <tr>
+              <th class="col-subject">教科等・学年</th>
+              <th class="col-kubun">区分（参考資料3）</th>
+              <th class="col-toshin">答申での関連</th>
+              <th class="col-ref3">参考資料3（答申ではない）での整理</th>
+              <th class="col-ai">両方向のつながり（AIによる例）</th>
+              <th class="col-source">出典</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: CORE STRUCTURE OF 情報の領域 -->
+    <section aria-labelledby="sec3-heading">
+      <div class="dossier-bar">
+        <span class="index-num">03</span>
+        <h2 class="section-heading" id="sec3-heading">「情報の領域」の中核構造と指導計画のヒント（答申より）</h2>
+      </div>
+      <p class="section-lead">
+        各教科等とつながる中央の要「情報の領域」について、答申第1・2部および概要で示された構造を整理します。
+      </p>
+
+      <div class="structure-grid" style="margin-top: var(--space-md);">
+        <div class="structure-card">
+          <span class="badge badge-toshin">答申あり</span>
+          <h3>3つの構成要素で構造化</h3>
+          <p>初めて探究的な学びや情報技術の活用に取り組む小学校段階を踏まえ、以下の3要素を軸に内容を構造化します。</p>
+          <ul>
+            <li><strong>①活用</strong>：情報技術を用いた問題解決や分かりやすい表現・発信（体験的な学習活動を重視）</li>
+            <li><strong>②適切な取扱い</strong>：情報モラル、著作権・個人情報への配慮、メディアリテラシー</li>
+            <li><strong>③特性の理解</strong>：情報技術の基本的な仕組みの理解（情報やコンピュータ、AI、アルゴリズム・プログラミング、データの扱いなど）</li>
+          </ul>
+          <div class="citation-box">
+            <strong>出典：</strong>答申 第1・2部 P254、P332
+          </div>
+        </div>
+
+        <div class="structure-card">
+          <span class="badge badge-toshin">答申あり</span>
+          <h3>ミニ探究ユニット ＆ 情報ブロック</h3>
+          <p>「探究の領域」と一体的に指導しつつ情報活用能力を確実に育成するため、2種類の学習単位を組み合わせます。</p>
+          <ul>
+            <li><strong>ミニ探究ユニット</strong>：探究的な学びのプロセスの中で、情報活用能力の諸要素を学びつつ実際の課題解決等に活用する小単元</li>
+            <li><strong>情報ブロック</strong>：ミニ探究ユニットとして位置付けにくい基礎的な内容を独立して学ぶ小さなまとまり</li>
+          </ul>
+          <div class="citation-box">
+            <strong>出典：</strong>答申 第1・2部 P255、P333
+          </div>
+        </div>
+
+        <div class="structure-card">
+          <span class="badge badge-toshin">答申あり</span>
+          <h3>1学期集中配置などの指導計画工夫</h3>
+          <p>年度当初に育成した情報活用能力を、各教科等や「探究の領域」の土台として活かす工夫例が示されています。</p>
+          <ul>
+            <li>例えば<strong>1学期に「情報の領域」を集中的に配置</strong>し、身に付けた力を「探究の領域」や各教科等でのデジタル学習基盤活用につなげる。</li>
+            <li>季節を生かした地域学習など、学校・地域の実態に応じた柔軟な単元配列も可能。</li>
+          </ul>
+          <div class="citation-box">
+            <strong>出典：</strong>答申 第1・2部 P255、P333
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & REQUIRED DISCLAIMER 2 -->
+    <footer class="page-footer">
+      <div>
+        <h2 class="notice-title">参照出典一覧</h2>
+        <ul class="bib-list">
+          <li><strong>答申 第1・2部</strong>：中央教育審議会「次期学習指導要領等の在り方及びその実現を支える方策等について（答申）」（中教審第266号、2026年12月24日）。<a href="https://www.mext.go.jp/content/20261224-mxt_kyoiku01-000054339_01.pdf">PDFを開く</a></li>
+          <li><strong>参考資料3（答申ではありません）</strong>：第138回教育課程部会（2026年12月11日）参考資料3「情報の領域及び情報・技術科の学習内容と各教科の学習内容の関係性についての補足資料」。P17・18は答申（案）の資料の抜粋です。<a href="https://www.mext.go.jp/content/20261211-mxt_kyoiku01-000053989_10.pdf">PDFを開く</a></li>
+          <li>ページ番号は、いずれも紙面の右下に印字された番号です（答申のPDFでは、画面に出るページ数より1つ小さくなります）。</li>
+        </ul>
+      </div>
+      <div class="ai-disclaimer-band" role="note">
+        ここで示したものは、文部科学省の資料を参考に、生成AIを使って作成した例です。学校や児童の状況に即して、多様な関連をご検討ください。
+      </div>
+      <p class="text-muted" style="margin:0; font-size:0.875rem;">作成：竹谷正明（2026年12月29日時点）。文部科学省が作成・監修したものではありません。</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
