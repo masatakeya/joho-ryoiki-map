@@ -984,7 +984,7 @@
               </li>
             `;
           }).join(``) + `</ul>`
-        : `<p style="margin:0; font-weight:600; color:var(--on-surface-variant);">記述なし。自校で考えてみましょう</p>${s.toshinNote ? `<p style="margin:0; font-size:0.9rem;">${s.toshinNote}</p>` : ``}`;
+        : `<p style="margin:0; font-weight:600; color:var(--on-surface-variant);">答申に直接の記述はありません。どんな関連付けが可能でしょうか。</p>${s.toshinNote ? `<p style="margin:0; font-size:0.9rem;">${s.toshinNote}</p>` : ``}`;
 
       const ref3VisibleItems = s.ref3Items.filter(function(item) {
         if (state.grade === `all` || state.grade === `allgrades`) return true;
@@ -1116,7 +1116,7 @@
 
         const toshinCell = s.hasToshin
           ? `<div class="badge-row mb-xs"><span class="badge badge-toshin">答申あり</span></div><div>${s.toshinSummary}</div>`
-          : `<div class="text-muted-bold">記述なし。自校で考えてみましょう</div>${s.toshinNote ? `<div class="mt-xs">${s.toshinNote}</div>` : ``}`;
+          : `<div class="text-muted-bold">答申に直接の記述はありません。どんな関連付けが可能でしょうか。</div>${s.toshinNote ? `<div class="mt-xs">${s.toshinNote}</div>` : ``}`;
 
         const hasRef3Iko = s.ref3Items.some(function(item) { return item.type === `iko` || item.type === `both`; });
         const ref3Safeguard = hasRef3Iko
